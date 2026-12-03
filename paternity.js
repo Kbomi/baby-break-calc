@@ -16,7 +16,7 @@
       <button type="button" id="paternityAdd">구간 추가</button>
       <details>
         <summary>근무일과 휴일 설정</summary>
-        <p>기본값은 월~금 근무예요. 공휴일, 회사 휴무일, 교대근무일은 실제 근무표에 맞게 설정하세요.</p>
+        <p>기본값은 월~금 근무이며 2025~2027년 대한민국 공휴일을 제외해요. 회사 휴무일과 교대근무일은 실제 근무표에 맞게 설정하세요.</p>
         <fieldset class="paternity-weekdays">
           <legend>매주 근무하는 요일</legend>
           ${[..."일월화수목금토"].map((day, index) => `
@@ -31,6 +31,12 @@
             <input id="paternityWorkdays" type="text" placeholder="2026-12-26" aria-describedby="paternityDateHelp">
           </label>
         </div>
+        <div class="paternity-grid">
+          <label>달력에 없는 공휴일
+            <input id="paternityPublicHolidays" type="text" aria-describedby="paternityPublicHolidayHelp paternityDateHelp">
+          </label>
+        </div>
+        <p id="paternityPublicHolidayHelp">새로 지정된 임시공휴일이나 자동 반영 범위 밖의 공휴일을 추가하세요. 이 날짜는 법정 마감일 계산에도 반영돼요.</p>
         <p id="paternityDateHelp">YYYY-MM-DD 형식으로 입력하세요. 여러 날짜는 쉼표나 공백으로 구분하세요.</p>
       </details>
       <div class="btn-wrap"><button type="submit">계산하기</button></div>
@@ -38,10 +44,10 @@
       <div id="paternityResult" class="paternity-result-area" tabindex="-1" hidden></div>
     </form>
     <div class="info">
-      <p class="desc">2026년 9월 18일부터 출산예정일 50일 전부터 사용할 수 있어요. 실제 출산 다음 날부터 120일 안에 모두 사용해야 해요.</p>
+      <p class="desc">2026년 9월 18일부터 출산예정일 50일 전부터 사용할 수 있어요. 실제 출산 다음 날부터 120일 안에 모두 사용해야 해요. 120일째가 토요일·일요일·공휴일이면 그다음 공휴일이 아닌 평일까지 사용할 수 있어요.</p>
       <p class="desc">유급 20일을 최대 3번 나누어 총 4구간으로 쓸 수 있어요. 근로제공 의무가 없는 날은 휴가 일수에서 빼고, 휴일만 사이에 낀 구간은 분할로 세지 않아요.</p>
       <p class="desc">2025년 2월 23일부터 20일로 확대됐어요. 시행 당시 종전 휴가를 사용 중이거나, 사용한 뒤 청구기한이 남아 있던 경우에도 적용돼요. 2025년 시행일 이전 출산 건은 당시 사용 여부와 청구기한을 고용노동부 1350에서 확인하세요.</p>
-      <p class="desc"><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1010788449">남녀고용평등법 제18조의2</a> · <a href="https://www.moel.go.kr/news/achievements/view.do?bbs_seq=20261000053">고용노동부 시행 안내</a> · <a href="https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000247&amp;systId=SI00000395">고용24 휴가·급여 안내</a></p>
+      <p class="desc"><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1010788449">남녀고용평등법 제18조의2</a> · <a href="https://www.moel.go.kr/news/achievements/view.do?bbs_seq=20261000053">고용노동부 시행 안내</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000321356">고용노동부 사용기한 안내</a> · <a href="https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000247&amp;systId=SI00000395">고용24 휴가·급여 안내</a></p>
     </div>`;
 
   const form = root.querySelector("form");
@@ -64,6 +70,18 @@
   const formatDay = (day) => new Date(day * dayMs).toISOString().slice(0, 10);
   const start2025 = parseDay("2025-02-23");
   const start2026 = parseDay("2026-09-18");
+
+  // 우주항공청 월력요항과 이후 고시를 반영합니다. 일요일은 요일로 처리합니다.
+  // https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=202
+  // https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431
+  const publicHolidaysByYear = {
+    2025: "01-01 01-27 01-28 01-29 01-30 03-01 03-03 05-05 05-06 06-03 06-06 08-15 10-03 10-05 10-06 10-07 10-08 10-09 12-25",
+    2026: "01-01 02-16 02-17 02-18 03-01 03-02 05-01 05-05 05-24 05-25 06-03 06-06 07-17 08-15 08-17 09-24 09-25 09-26 10-03 10-05 10-09 12-25",
+    2027: "01-01 02-06 02-07 02-08 02-09 03-01 05-01 05-03 05-05 05-13 06-06 07-17 07-19 08-15 08-16 09-14 09-15 09-16 10-03 10-04 10-09 10-11 12-25 12-27",
+  };
+  const publicHolidays = new Set(Object.entries(publicHolidaysByYear)
+    .flatMap(([year, dates]) => dates.split(" ").map((date) => parseDay(`${year}-${date}`))));
+  const weekday = (day) => new Date(day * dayMs).getUTCDay();
 
   function renameRows() {
     [...periods.children].forEach((row, index) => {
@@ -142,7 +160,17 @@
         "2025-02-23 이전 출산 건은 시행일 당시 사용 중이었는지, 종전 90일 청구기한이 남아 있었는지에 따라 적용 기준이 달라져요. 고용노동부 1350에서 확인하세요.");
     }
 
-    const deadline = reference + 120;
+    const publicHolidaysInput = field("paternityPublicHolidays");
+    const extraPublicHolidays = parseOverrides(publicHolidaysInput);
+    if (extraPublicHolidays.has(NaN)) {
+      return fail(publicHolidaysInput, "공휴일을 YYYY-MM-DD 형식으로 입력하세요.");
+    }
+    const isListedHoliday = (day) => publicHolidays.has(day) || extraPublicHolidays.has(day);
+    const day120 = reference + 120;
+    let deadline = day120;
+    while (weekday(deadline) === 6 || weekday(deadline) === 0 || isListedHoliday(deadline)) {
+      deadline++;
+    }
     const prenatalStart = Number.isFinite(due) ? Math.max(start2026, due - 50) : null;
     const lower = prenatalStart !== null && prenatalStart <= deadline
       ? Math.min(reference, prenatalStart)
@@ -159,7 +187,11 @@
       return fail(workdaysInput, "같은 날짜가 휴일과 근무일에 모두 있어요. 한쪽에서 지워 주세요.");
     }
     const isWorkday = (day) => workdays.has(day) ||
-      (!daysOff.has(day) && weekdays.has(new Date(day * dayMs).getUTCDay()));
+      (!daysOff.has(day) && !isListedHoliday(day) && weekdays.has(weekday(day)));
+    let firstWorkday = lower;
+    while (firstWorkday <= deadline && !isWorkday(firstWorkday)) {
+      firstWorkday++;
+    }
 
     const ranges = [];
     for (const [index, row] of [...periods.children].entries()) {
@@ -205,8 +237,12 @@
       if (previous && range.start <= previous.end) {
         return fail(range.startInput, `${range.label}이 ${previous.label}과 겹쳐요. 두 구간의 시작일과 종료일을 확인하세요.`);
       }
+      let workingStart = range.start;
+      while (workingStart <= range.end && !isWorkday(workingStart)) {
+        workingStart++;
+      }
       let days = 0;
-      for (let day = range.start; day <= range.end; day++) {
+      for (let day = workingStart; day <= range.end; day++) {
         if (isWorkday(day)) days++;
       }
       if (!days) return fail(range.endInput, `${range.label}에 근무일이 없어요. 날짜나 근무일 설정을 확인하세요.`);
@@ -222,12 +258,24 @@
         }
       }
       if (separated) blocks++;
-      breakdown.push(`<li>${range.label} ${days}일</li>`);
+      const startNote = workingStart > range.start ? ` · 첫 사용일 ${formatDay(workingStart)}` : "";
+      breakdown.push(`<li>${range.label} ${days}일${startNote}</li>`);
       previous = range;
     }
 
     const notes = [];
-    if (ranges.length) notes.push("입력한 근무일 설정을 기준으로 집계했어요. 공휴일과 회사 휴무일이 있다면 근무일 설정에서 확인하세요.");
+    if (deadline > day120) {
+      notes.push(`120일째인 ${formatDay(day120)}이 주말 또는 공휴일이어서 마지막 사용일은 ${formatDay(deadline)}이에요.`);
+    }
+    if (firstWorkday > deadline) {
+      notes.push("입력한 근무표에서 사용 가능 기간 내 근무일을 찾지 못했어요.");
+    } else if (firstWorkday > lower) {
+      notes.push(`근무표상 첫 사용 가능일은 ${formatDay(firstWorkday)}이에요.`);
+    }
+    if (formatDay(deadline) >= "2028-01-01") {
+      notes.push("2028년 이후 공휴일은 자동 반영되지 않아요. 달력에 없는 공휴일을 입력해 마감일과 사용 일수를 확인하세요.");
+    }
+    if (ranges.length) notes.push("공휴일 달력과 입력한 근무일 설정을 기준으로 집계했어요.");
     if (projected) notes.push("예정일 기준 모의계산이에요. 실제 출산일이 달라지면 마지막 사용일과 구간의 사용 가능 여부, 사용·잔여 일수가 달라질 수 있어요.");
     if (prenatalStart === null && deadline >= start2026) notes.push("예정일을 입력하면 출산 전 사용 가능 시작일도 확인할 수 있어요.");
     if (reference < start2026 || ranges.some((range) => range.start < start2026)) {
