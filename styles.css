@@ -473,3 +473,62 @@ header ul li a {
     margin-top: 0.5rem;
   }
 }
+
+.paternity-form .paternity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .75rem;
+}
+
+.paternity-form .paternity-grid label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.paternity-form .paternity-grid input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.paternity-form fieldset {
+  min-width: 0;
+  margin: 0 0 .75rem;
+  padding: .75rem;
+  border: 1px solid #ccd4dc;
+  border-radius: .5rem;
+}
+
+.paternity-form details {
+  margin-top: 1rem;
+}
+
+.paternity-form summary {
+  cursor: pointer;
+}
+
+.paternity-weekdays label {
+  display: inline-block;
+  margin-right: .4rem;
+}
+
+.paternity-form .paternity-remove {
+  margin: .5rem 0 0;
+}
+
+#paternityError {
+  color: #a11c26;
+}
+
+.paternity-form input[aria-invalid="true"] {
+  outline: 2px solid #a11c26;
+}
+
+.paternity-form .paternity-result-area {
+  padding: 1rem;
+  background: #eef3f7;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}

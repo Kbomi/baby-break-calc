@@ -13,21 +13,21 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>배우자 출산휴가 계산기</title>
+    <title>배우자 출산전후휴가 계산기</title>
     <meta name="description" content="배우자 출산휴가 날짜 계산기를 제공하는 웹사이트입니다. 배우자 출산휴가를 쉽게 계산하세요.">
     <meta name="keywords" content="배우자 출산휴가, 출산휴가 계산, 배우자 출산휴가 날짜">
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="배우자 출산휴가 계산기">
+    <meta property="og:title" content="배우자 출산전후휴가 계산기">
     <meta property="og:description" content="배우자 출산휴가 날짜 계산기를 제공하는 웹사이트입니다. 배우자 출산휴가 날짜를 쉽게 계산하세요.">
     <meta property="og:image" content="../images/image.png">
-    <meta property="og:url" content="http://babycalc.kko-kkuri.com/paternity-leave">
+    <meta property="og:url" content="https://babycalc.kko-kkuri.com/">
     <meta property="og:type" content="website" />
     <link rel="icon" href="../images/favicon.ico" />
     <link rel="apple-touch-icon" href="../images/touch-icon.png" />
     <link rel="manifest" href="../manifest.json" />
-    <link rel="canonical" href="https://babycalc.kko-kkuri.com/paternity-leave">
+    <link rel="canonical" href="https://babycalc.kko-kkuri.com/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="배우자 출산휴가 계산기">
+    <meta name="twitter:title" content="배우자 출산전후휴가 계산기">
     <meta name="twitter:description" content="배우자 출산휴가 날짜 계산기를 제공하는 웹사이트입니다. 배우자 출산휴가 날짜를 쉽게 계산하세요">
     <meta name="twitter:image" content="../../images/image.png">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
@@ -38,31 +38,17 @@
         padding: 0;
         box-shadow: none;
       }
-      .paternity-row {
-        margin-bottom: 1rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px dashed #ddd;
-      }
-      .paternity-row:last-child {
-        border-bottom: none;
-      }
-      .paternity-result-area {
-        margin-top: 2rem;
-        padding: 1rem;
-        background-color: #e9ecef;
-        border-radius: 8px;
-      }
     </style>
 </head>
 <body>
     <header>
-      <h1 class="text-center">배우자 출산휴가 계산기 👨‍🍼</h1>
+      <h1 class="text-center">배우자 출산전후휴가 계산기 👨‍🍼</h1>
       <ul>
         <li>
           <a href="/maternity-leave">출산휴가 날짜</a>
         </li>
         <li>
-          <a href="/paternity-leave">배우자 출산휴가</a>
+          <a href="/#paternityLeave">배우자 출산전후휴가</a>
         </li>
         <li>
           <a href="/parental-leave">육아휴직 날짜</a>
@@ -73,51 +59,13 @@
       </ul>
     </header>
     <div class="top-banner">
-      📢 2026년 9월 18일부터 배우자 출산전후휴가 확대, 단기 육아휴직 신설 예정
+      2026년 9월 18일부터 배우자 출산전후휴가 사용 기간 확대
     </div>
     <div class="container">
         <!-- 배우자 출산 휴가 계산기 -->
         <section class="calculator" id="paternityLeave">
-            <h2>배우자 출산휴가 계산기 <span class="emoji">👨‍🍼</span><span class="update-badge">2026년 정책 반영</span></h2>
-              <label>자녀 출산일:</label>
-              <input type="date" id="birthDate">
-            </div>
-            
-            <h3>휴가 사용 계획 (최대 3회 분할 가능)</h3>
-            <div class="paternity-row d-flex flex-wrap align-center">
-              <label>1회차:</label>
-              <input type="date" class="paternity-start">
-              <span class="ml-0">~</span>
-              <input type="date" class="paternity-end ml-0">
-            </div>
-            <div class="paternity-row d-flex flex-wrap align-center">
-              <label>2회차:</label>
-              <input type="date" class="paternity-start">
-              <span class="ml-0">~</span>
-              <input type="date" class="paternity-end ml-0">
-            </div>
-            <div class="paternity-row d-flex flex-wrap align-center">
-              <label>3회차:</label>
-              <input type="date" class="paternity-start">
-              <span class="ml-0">~</span>
-              <input type="date" class="paternity-end ml-0">
-            </div>
-
-            <div class="btn-wrap text-center">
-              <button onclick="calculatePaternityLeave()">계산하기</button>
-            </div>
-
-            <div class="paternity-result-area">
-              <p class="f-bold" id="paternityDeadline"></p>
-              <p class="f-bold" id="paternityResult"></p>
-            </div>
-
-            <div class="info">
-              <p class="desc">* 2025년 2월 23일부터 배우자 출산휴가가 10일에서 20일로 확대되었습니다.</p>
-              <p class="desc">* 사용 기한: 출산한 날부터 120일 이내에 휴가를 시작해야 합니다.</p>
-              <p class="desc">* 분할 사용: 총 3회에 걸쳐 나누어 사용할 수 있습니다.</p>
-              <p class="desc">💸 급여: 휴가 기간 전체(20일)에 대해 통상임금의 100%가 지급됩니다. (중소기업의 경우 고용보험에서 20일분 지원)</p>
-            </div>
+          <h2>배우자 출산전후휴가 계산기</h2>
+          <noscript>계산기를 사용하려면 JavaScript를 켜 주세요.</noscript>
         </section>
         
         <footer>
@@ -126,7 +74,7 @@
       </footer>
     </div>
     
-    <script src="../script.js"></script>
+    <script src="/paternity.js"></script>
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9140923520326778"
